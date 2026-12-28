@@ -133,7 +133,9 @@ html:not(.js) :is(.ask, .chips, .kbtn, .tabs, .theme, #copy) { display: none; }
 @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
 .film video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
 .play { position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 99px; background: #fff; color: #000; font-weight: 500; transition: opacity .15s; }
-.play:hover { opacity: .88; }
+.play { border: 1px solid #b8b8b8; }
+.play:hover { background: #f0f0f0; }
+.film.light video { object-fit: contain; background: #fdfdfd; }
 .play span { color: #5c5c5c; font: 400 13px var(--mono); }
 
 /* Experience, skills, about */
@@ -212,3 +214,8 @@ footer a:hover { color: var(--fg); }
 .chat:hover { background: #f0f0f0; }
 .chat.away { opacity: 0; visibility: hidden; }
 .toast { right: auto; left: 20px; }
+.half .play { left: 14px; bottom: 14px; height: 38px; padding: 0 15px; font-size: 14px; }
+@media (max-width: 680px) {
+  .half .play { width: 42px; height: 42px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .half .play span { display: none; }
+}

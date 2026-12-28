@@ -108,12 +108,18 @@ $$('.shot img').forEach(img => {
 });
 
 /* ---------- Film ---------- */
-const film = $('#film'), play = $('#play');
-film.controls = false;
-play.hidden = false;
-play.addEventListener('click', () => { film.controls = true; film.play().catch(() => {}); film.focus(); });
-film.addEventListener('play', () => { play.hidden = true; film.controls = true; });
-film.addEventListener('ended', () => { film.controls = false; film.load(); play.hidden = false; });
+$$('.film').forEach(box => {
+  const film = $('video', box), play = $('.play', box);
+  film.controls = false;
+  play.hidden = false;
+  play.addEventListener('click', () => { film.controls = true; film.play().catch(() => {}); film.focus(); });
+  film.addEventListener('play', () => {
+    play.hidden = true;
+    film.controls = true;
+    $$('.film video').forEach(other => { if (other !== film) other.pause(); }); // one at a time
+  });
+  film.addEventListener('ended', () => { film.controls = false; film.load(); play.hidden = false; });
+});
 
 /* ---------- Toast and copy ---------- */
 let toastTimer;
@@ -143,7 +149,7 @@ const answers = [
   { k: ['zion', 'astro', 'branding'], a: 'New Zion Branding is a live portfolio site for a branding, printing and publishing company, built with Astro.', l: [['See New Zion', '#p-zion'], ['Open the site', 'https://new-zion-branding.vercel.app']] },
   { k: ['voting', 'vote', 'votes', 'election'], a: 'It’s a voting smart contract for Ethereum, written in Solidity with Hardhat. The owner adds proposals, each wallet gets one vote, and anyone can check the leading proposal.', l: [['See the voting system', '#p-voting'], ['View code', 'https://github.com/Razzvany/Voting-system']] },
   { k: ['web3', 'blockchain', 'crypto', 'smart contract', 'solidity', 'clarity', 'stacks', 'algorand', 'dapp', 'dapps', 'arc'], a: 'Yes. I build dApp interfaces and integrate smart contracts. I’ve worked with Arc, Stacks, Clarity and Algorand, and I know Solidity basics. I’ve built a voting contract in Solidity, and Fillo explores blockchain-enabled payment and escrow.', l: [['See Web3 work', '#work', 'web3']] },
-  { k: ['video', 'videos', 'film', 'edit', 'editing', 'editor', 'motion', 'animation', 'sandlip', 'ad'], a: 'I’ve edited video for Sandlip Oasis Hub since 2023, and I cut in Premiere Pro, DaVinci Resolve and After Effects. The 30-second hub promo is on this page.', l: [['Watch the promo', '#p-sandlip']] },
+  { k: ['video', 'videos', 'film', 'edit', 'editing', 'editor', 'motion', 'animation', 'motion design', 'sandlip', 'ad', 'govforge', 'moniepoint', 'techx'], a: 'I’ve edited video for Sandlip Oasis Hub since 2023, and I cut in Premiere Pro, DaVinci Resolve and After Effects. On this page you can watch the hub promo, plus motion design for GovForge, Moniepoint, Tech’X and New Zion.', l: [['See video and motion', '#work', 'video']] },
   { k: ['stack', 'tools', 'skill', 'skills', 'technologies', 'tech', 'react', 'next', 'next.js', 'supabase', 'typescript', 'backend', 'frontend', 'go', 'golang', 'tauri', 'tailwind'], a: 'For most web products I use Next.js, TypeScript, Tailwind CSS and Supabase with PostgreSQL. I’ve also used Go, Astro, and Rust with Tauri. For video I use Premiere Pro, DaVinci Resolve and After Effects.', l: [['All skills', '#skills']] },
   { k: ['school', 'study', 'degree', 'university', 'education', 'certificate', 'certificates', 'qualification', 'qualifications'], a: 'I’m studying for a BSc in Software Engineering at Federal University Wukari. I also have a UNICEF Certificate of Entrepreneurship.', l: [['Education', '#about']] },
   { k: ['award', 'awards', 'achievement', 'achievements', 'leadership', 'hackathon', 'win', 'won', 'community', 'origin', 'focsa'], a: 'I won the Model and I Hackathon in 2025 as a core developer and creative lead. I’m also a Supabase community representative and I founded Origin, a student tech community.', l: [['Achievements', '#achievements'], ['Community', '#community']] },
