@@ -22,3 +22,7 @@ Then open http://127.0.0.1:4173.
 The question box uses prewritten answers matched by keyword. Edit them in the `answers` list in `script.js`.
 
 The Geist and Geist Mono fonts are licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
+
+## Deploy
+
+Vercel publishes every push to `main`.
